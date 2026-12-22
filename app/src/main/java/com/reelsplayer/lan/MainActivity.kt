@@ -390,6 +390,7 @@ class MainActivity : AppCompatActivity() {
         val adapter = VideoAdapter(
             videos = videoFiles,
             onEndMode = PlaybackSettings.onEnd(this),
+            muted = PlaybackSettings.muted(this),
             onRequestNext = { position ->
                 // "Play the next one" mode: advance the pager when a video finishes.
                 if (position + 1 < videoFiles.size) {

@@ -4,11 +4,12 @@ import android.os.Bundle
 import android.widget.RadioGroup
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.appbar.MaterialToolbar
+import com.google.android.material.materialswitch.MaterialSwitch
 import com.reelsplayer.lan.R
 import com.reelsplayer.lan.logging.AppLog
 import com.reelsplayer.lan.settings.PlaybackSettings
 
-/** Play order and what happens when a video reaches its end. */
+/** Play order, what happens when a video reaches its end, and sound. */
 class SettingsActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,6 +20,7 @@ class SettingsActivity : AppCompatActivity() {
 
         val orderGroup = findViewById<RadioGroup>(R.id.orderGroup)
         val onEndGroup = findViewById<RadioGroup>(R.id.onEndGroup)
+        val muteSwitch = findViewById<MaterialSwitch>(R.id.muteSwitch)
 
         when (PlaybackSettings.order(this)) {
             PlaybackSettings.Order.SEQUENTIAL -> orderGroup.check(R.id.orderSequential)
@@ -29,6 +31,7 @@ class SettingsActivity : AppCompatActivity() {
             PlaybackSettings.OnEnd.PAUSE -> onEndGroup.check(R.id.endPause)
             PlaybackSettings.OnEnd.NEXT -> onEndGroup.check(R.id.endNext)
         }
+        muteSwitch.isChecked = PlaybackSettings.muted(this)
 
         orderGroup.setOnCheckedChangeListener { _, checkedId ->
             val order = if (checkedId == R.id.orderShuffle) {
@@ -48,6 +51,11 @@ class SettingsActivity : AppCompatActivity() {
             }
             PlaybackSettings.setOnEnd(this, mode)
             AppLog.i("Settings", "on end=$mode")
+        }
+
+        muteSwitch.setOnCheckedChangeListener { _, checked ->
+            PlaybackSettings.setMuted(this, checked)
+            AppLog.i("Settings", "muted=$checked")
         }
     }
 }

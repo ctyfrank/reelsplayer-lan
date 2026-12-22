@@ -23,6 +23,7 @@ feed.
   screen offers **Resume (N)** and continues from there
 - **Play order** — sequential, or shuffled for every session
 - **End of a video** — loop it, pause on the last frame, or play the next one
+- **Mute video sound** — optional setting; sound is on by default
 - **Clean exit** — back (or the button in the top-left corner) leaves the feed and returns to the
   landing screen with the playlist kept for **Resume**; at the landing screen, a first back press
   warns and a second one closes the app

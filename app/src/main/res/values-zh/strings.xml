@@ -72,4 +72,6 @@
     <string name="settings_on_end_loop">循环播放</string>
     <string name="settings_on_end_pause">暂停</string>
     <string name="settings_on_end_next">播放下一个</string>
+    <string name="settings_sound">声音</string>
+    <string name="settings_mute">不播放视频声音（静音）</string>
     <string name="settings_hint">设置会在下次开始播放时生效。播放位置会自动记住，重新打开可以直接继续。</string></resources>

@@ -29,6 +29,7 @@ import com.reelsplayer.lan.ui.LogActivity
 class VideoAdapter(
     private val videos: List<Pair<String, Uri>>,
     private val onEndMode: PlaybackSettings.OnEnd,
+    private val muted: Boolean,
     private val onRequestNext: (Int) -> Unit
 ) : RecyclerView.Adapter<VideoAdapter.VideoViewHolder>() {
 
@@ -86,6 +87,7 @@ class VideoAdapter(
         }
 
         val player = obtainPlayer(holder.itemView.context)
+        player.volume = if (muted) 0f else 1f
         holder.player = player
         holder.playerView.player = player
 

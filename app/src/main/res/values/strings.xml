@@ -75,4 +75,6 @@
     <string name="settings_on_end_loop">Loop it</string>
     <string name="settings_on_end_pause">Pause</string>
     <string name="settings_on_end_next">Play the next video</string>
+    <string name="settings_sound">Sound</string>
+    <string name="settings_mute">Mute video sound</string>
     <string name="settings_hint">Changes apply the next time playback starts. Playback position is remembered automatically.</string></resources>

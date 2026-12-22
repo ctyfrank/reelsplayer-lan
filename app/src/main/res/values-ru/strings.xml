@@ -72,4 +72,6 @@
     <string name="settings_on_end_loop">Повторять</string>
     <string name="settings_on_end_pause">Пауза</string>
     <string name="settings_on_end_next">Следующее видео</string>
+    <string name="settings_sound">Звук</string>
+    <string name="settings_mute">Отключить звук видео</string>
     <string name="settings_hint">Изменения применяются при следующем запуске воспроизведения. Позиция запоминается автоматически.</string></resources>
